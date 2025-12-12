@@ -1,0 +1,90 @@
+void main()
+{
+    int h=500;
+
+    do {
+        System.out.println(h);//505
+        h=h+5; //510
+        break;
+    }
+    while (h>500); //510>500 --> Satisfied
+
+    System.out.println("********************************************************************************************************");
+
+    //Different Logical Operators:
+    //1. AND
+    //2. OR
+    //3. NOT
+    //4. XOR
+    //5. NOR --> Rarely used in programming languages
+
+    //Bitwise Operators:
+    // >> --> Right Shift
+    // << ---> Left Shift
+
+    String s1="Lenin is listening to loops concepts";
+    String s2= " Ram is listening to conditional statmenets";
+
+    do {
+        s2=s1.repeat(2); //Repeating the same string for two 2 times
+        s1=s2.repeat(4); //Repeating the same string for two 4 times
+
+        System.out.println(s1);
+    }
+
+    while (s1.indexOf("listening") != s2.indexOf("listening"));
+
+    System.out.println("********************************************************************************************************");
+
+    int a=40-300*200; //40 - 60000 = -59960
+    int b=20-200*90; // 20 -18000 = -17980
+
+    do {
+
+        //-59960%4 = 0 == 0 ==> Satisfied
+        while(b%5==0 && a%4==0)
+        {
+            a*=30/5; //a=a*6; -59960 * 6 = -359760
+            b=b/5; // b=-17980/5 = -3596
+        }
+
+        System.out.println(a);
+        System.out.println(b);
+    }
+    while (a%b == 0);
+
+    System.out.println("********************************************************************************************************");
+
+    String s4="King is the ocean of the jungle";
+    a=40;
+    boolean breakCode=false;
+
+    do {
+
+        if(a%5==0)
+        {
+            while(s4.codePointAt(6) !=32)
+            {
+                if(s4.length()<=7)
+                {
+                    breakCode=true;
+                    break;
+                }
+
+                s4=s4.substring(0,s4.length()-1);
+                System.out.println(s4);
+            }
+
+            if(breakCode==true)
+                return; //It is used to terminate or exit from the if block immediately
+        }
+
+        if(breakCode==true)
+            break;
+    }
+    while (s4.length()>0);
+
+    //Break statement is used when we are inside a loop
+    //return statement is used inside an if block or a method
+
+}
